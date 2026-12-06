@@ -119,7 +119,6 @@ const blogs = [
 
 // --- 2. Render Projects & Blogs ---
 
-// Render Projects
 const projectsContainer = document.getElementById("projects-container");
 if (projectsContainer) {
   projectsContainer.innerHTML = "";
@@ -127,79 +126,83 @@ if (projectsContainer) {
     const techStack = project.tech
       .map(
         (t) =>
-          `<span class="text-xs text-gray-400 bg-white/5 px-2 py-1 rounded">${t}</span>`,
+          `<span class="text-xs font-mono text-slate-300 bg-white/[0.04] border border-white/[0.06] px-2.5 py-1 rounded-md">${t}</span>`,
       )
       .join("");
 
     const card = `
-            <div class="glass-card project-card p-6 rounded-2xl group cursor-default">
-                <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <span class="text-xs font-semibold tracking-wider text-brand-cyan uppercase bg-brand-cyan/10 px-2 py-1 rounded">${project.status}</span>
-                        <a href="${project.github}" target="_blank" class="text-gray-400 hover:text-white transition-colors" aria-label="GitHub Repository">
-                            <i class="ph ph-github-logo text-2xl"></i>
-                        </a>
-                    </div>
-                    <h3 class="text-xl font-display font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors">${project.name}</h3>
-                    <p class="text-sm text-gray-400 mb-6 leading-relaxed">${project.description}</p>
-                </div>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                    ${techStack}
-                </div>
-            </div>
-        `;
+      <div class="glass-card project-card p-6 rounded-2xl group cursor-default">
+        <div>
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-xs font-mono font-medium tracking-wider text-brand-mint uppercase bg-brand-mint/10 border border-brand-mint/20 px-2.5 py-1 rounded-md">${project.status}</span>
+            <a
+              href="${project.github}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-400 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/5"
+              aria-label="GitHub Repository"
+            >
+              <i class="ph ph-arrow-up-right text-xl"></i>
+            </a>
+          </div>
+          <h3 class="text-xl font-display font-bold text-white mb-2 group-hover:text-brand-indigo transition-colors">${project.name}</h3>
+          <p class="text-sm text-slate-400 mb-6 leading-relaxed">${project.description}</p>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-auto">
+          ${techStack}
+        </div>
+      </div>
+    `;
     projectsContainer.innerHTML += card;
   });
 }
 
-// Render Blogs
 const blogContainer = document.getElementById("blog-container");
 if (blogContainer) {
   blogContainer.innerHTML = "";
   blogs.forEach((blog, index) => {
     const card = `
-            <div onclick="openBlogModal(${index})" class="glass-card p-6 rounded-2xl flex flex-col justify-between group cursor-pointer hover:-translate-y-1 transition-all">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="text-xs font-semibold text-brand-cyan bg-brand-cyan/10 px-2.5 py-0.5 rounded-full">${blog.tag}</span>
-                        <span class="text-xs text-gray-500 font-mono">${blog.readTime}</span>
-                    </div>
-                    <h3 class="text-xl font-display font-bold text-white group-hover:text-brand-cyan transition-colors mb-3">${blog.title}</h3>
-                    <p class="text-sm text-gray-400 line-clamp-3 leading-relaxed mb-4">${blog.preview}</p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-white/5 flex justify-between items-center text-sm text-gray-400">
-                    <span class="text-xs text-gray-500">${blog.date}</span>
-                    <span class="text-xs font-medium text-brand-cyan flex items-center gap-1 group-hover:underline">
-                        Read post <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                    </span>
-                </div>
-            </div>
-        `;
+      <div onclick="openBlogModal(${index})" class="glass-card p-6 rounded-2xl flex flex-col justify-between group cursor-pointer transition-all">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-mono font-medium text-brand-indigo bg-brand-indigo/10 border border-brand-indigo/20 px-2.5 py-0.5 rounded-full">${blog.tag}</span>
+            <span class="text-xs text-slate-500 font-mono">${blog.readTime}</span>
+          </div>
+          <h3 class="text-xl font-display font-bold text-white group-hover:text-brand-indigo transition-colors mb-3">${blog.title}</h3>
+          <p class="text-sm text-slate-400 line-clamp-3 leading-relaxed mb-4">${blog.preview}</p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-white/[0.06] flex justify-between items-center text-sm text-slate-400">
+          <span class="text-xs text-slate-500 font-mono">${blog.date}</span>
+          <span class="text-xs font-medium text-brand-mint flex items-center gap-1 group-hover:underline">
+            Read post <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </div>
+      </div>
+    `;
     blogContainer.innerHTML += card;
   });
 }
 
 // --- 3. Interactive Blog Modal Reader ---
 
-// Dynamically create Modal elements in DOM
 document.body.insertAdjacentHTML(
   "beforeend",
   `
-    <div id="blog-modal" class="fixed inset-0 z-[100] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 md:p-6 transition-opacity duration-300 opacity-0">
-        <div class="glass-card max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 md:p-8 relative border border-white/10 bg-brand-dark/95 shadow-2xl">
-            <button onclick="closeBlogModal()" class="absolute top-6 right-6 text-gray-400 hover:text-white text-2xl transition-colors" aria-label="Close modal">
-                <i class="ph ph-x"></i>
-            </button>
-            <div id="modal-tag" class="inline-block text-xs font-semibold text-brand-cyan bg-brand-cyan/10 px-3 py-1 rounded-full mb-4"></div>
-            <h2 id="modal-title" class="text-2xl md:text-3xl font-display font-bold text-white mb-2"></h2>
-            <div class="flex items-center gap-4 text-xs text-gray-400 mb-6 pb-4 border-b border-white/10">
-                <span id="modal-date"></span>
-                <span>•</span>
-                <span id="modal-readtime"></span>
-            </div>
-            <div id="modal-content" class="space-y-4 text-gray-300 text-base leading-relaxed"></div>
-        </div>
+  <div id="blog-modal" class="fixed inset-0 z-[100] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 md:p-6 transition-opacity duration-300 opacity-0">
+    <div id="blog-modal-dialog" class="glass-card max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 md:p-8 relative border border-white/10 bg-brand-surface/95 shadow-2xl transition-transform duration-300 scale-95">
+      <button onclick="closeBlogModal()" class="absolute top-6 right-6 text-slate-400 hover:text-white text-2xl transition-colors" aria-label="Close modal">
+        <i class="ph ph-x"></i>
+      </button>
+      <div id="modal-tag" class="inline-block text-xs font-mono font-medium text-brand-indigo bg-brand-indigo/10 border border-brand-indigo/20 px-3 py-1 rounded-full mb-4"></div>
+      <h2 id="modal-title" class="text-2xl md:text-3xl font-display font-bold text-white mb-2"></h2>
+      <div class="flex items-center gap-4 text-xs font-mono text-slate-400 mb-6 pb-4 border-b border-white/10">
+        <span id="modal-date"></span>
+        <span>&bull;</span>
+        <span id="modal-readtime"></span>
+      </div>
+      <div id="modal-content" class="space-y-4 text-slate-300 text-base leading-relaxed"></div>
     </div>
+  </div>
 `,
 );
 
@@ -216,23 +219,28 @@ function openBlogModal(index) {
   contentBox.innerHTML = blog.paragraphs.map((p) => `<p>${p}</p>`).join("");
 
   const modal = document.getElementById("blog-modal");
+  const dialog = document.getElementById("blog-modal-dialog");
   modal.classList.remove("hidden");
   setTimeout(() => {
     modal.classList.remove("opacity-0");
+    if (dialog) dialog.classList.remove("scale-95");
   }, 10);
   document.body.style.overflow = "hidden";
 }
 
 function closeBlogModal() {
   const modal = document.getElementById("blog-modal");
+  const dialog = document.getElementById("blog-modal-dialog");
+  if (!modal || modal.classList.contains("hidden")) return;
+
   modal.classList.add("opacity-0");
+  if (dialog) dialog.classList.add("scale-95");
   setTimeout(() => {
     modal.classList.add("hidden");
     document.body.style.overflow = "auto";
   }, 300);
 }
 
-// Close modal when clicking outside content box
 document.addEventListener("click", (e) => {
   const modal = document.getElementById("blog-modal");
   if (e.target === modal) {
@@ -240,29 +248,64 @@ document.addEventListener("click", (e) => {
   }
 });
 
-// Close modal on Escape key
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeBlogModal();
   }
 });
 
-// --- 4. Scroll Reveal Observer ---
+// --- 4. Scroll Reveal, Progress Bar & Navbar State ---
 
 const revealElements = document.querySelectorAll(".reveal");
-const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
-
-const revealOnScroll = new IntersectionObserver(function (entries, observer) {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add("active");
-    observer.unobserve(entry.target);
-  });
-}, revealOptions);
-
+const revealOnScroll = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("active");
+      observer.unobserve(entry.target);
+    });
+  },
+  { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+);
 revealElements.forEach((el) => revealOnScroll.observe(el));
 
-// --- 5. Mobile Navigation Menu ---
+const navbar = document.getElementById("navbar");
+const scrollProgress = document.getElementById("scroll-progress");
+
+window.addEventListener(
+  "scroll",
+  () => {
+    const scrollTop = window.scrollY;
+    if (navbar) {
+      navbar.classList.toggle("scrolled", scrollTop > 20);
+    }
+    if (scrollProgress) {
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      scrollProgress.style.width = `${pct}%`;
+    }
+  },
+  { passive: true },
+);
+
+// --- 5. Card Cursor Spotlight ---
+
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+if (!prefersReducedMotion) {
+  document.querySelectorAll(".glass-card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    });
+  });
+}
+
+// --- 6. Mobile Navigation Menu ---
 
 const mobileMenuBtn = document.getElementById("mobile-menu-btn");
 const mobileMenu = document.getElementById("mobile-menu");
@@ -287,25 +330,5 @@ if (mobileMenuBtn && mobileMenu) {
       mobileMenuBtn.innerHTML = '<i class="ph ph-list"></i>';
       menuOpen = false;
     });
-  });
-}
-
-// --- 6. Copy Email Function ---
-
-function copyEmail() {
-  const email = "lutfan.mohammed@example.com"; // Replace with your primary email
-  navigator.clipboard.writeText(email).then(() => {
-    const copyText = document.getElementById("copy-text");
-    const icon = document.querySelector("#copy-btn i");
-
-    if (copyText && icon) {
-      copyText.innerText = "Copied!";
-      icon.classList.replace("ph-envelope-simple", "ph-check");
-
-      setTimeout(() => {
-        copyText.innerText = "Copy Email";
-        icon.classList.replace("ph-check", "ph-envelope-simple");
-      }, 2000);
-    }
   });
 }
